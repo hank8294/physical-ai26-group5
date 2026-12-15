@@ -11,6 +11,8 @@ This repository provides a simulation-based learning framework for robot manipul
 the whole pipeline (setup, recording, verification, training, evaluation, and
 diagnosis) and links to the detailed guides below.
 
+**Group 5 (Cup Stacking):** [Glows.ai setup, snapshot recovery, and team handoff](docs/group5/README.md).
+
 ## Python environments
 
 Two [uv](https://docs.astral.sh/uv/) environments are kept separate, because
