@@ -1,17 +1,15 @@
 # Group 5 Cup Stacking｜Glows.ai 環境與交接
 
-**接手時先用 RTX 6000 Ada／TW-04 選取快照 `snp-n6xw749o`。** 原 RTX 4090 VM 已釋放。RTX 6000 Ada 的建機頁已確認可選取快照，開機和錄製仍待驗收。課程專案為 [hank8294/physical-ai26-group5](https://github.com/hank8294/physical-ai26-group5)。
+**接手時可從 Glows.ai 快照 `snp-n6xw749o` 重建環境。** 原 RTX 4090 VM 已釋放。新 VM 開機後，請依下方步驟確認 CUDA 並試錄疊杯示範。課程專案為 [hank8294/physical-ai26-group5](https://github.com/hank8294/physical-ai26-group5)。
 
 ## 從 Glows.ai 快照重建 VM
 
 | 項目 | 設定 |
 | --- | --- |
 | 快照 | `group5-cup-stacking-verified`（`snp-n6xw749o`，30.25 GB） |
-| 已確認可選的規格 | **NVIDIA RTX 6000 Ada／TW-04**，1 台，48 GB VRAM、80 GB RAM、100 GB 磁碟 |
-| 建機頁費率 | 按量計費 **`0.720 Credit/h`**，以送出前的畫面為準 |
 
 1. 用能看到這份快照的團隊帳號登入。從 **Snapshots → Available** 核對快照名稱與 ID。
-2. 進入 **Create New → Pay-as-you-go → GPU**，設定 `Workload Type = All`，選 **RTX 6000 Ada／TW-04**。
+2. 進入 **Create New → Pay-as-you-go → GPU**，設定 `Workload Type = All`，選擇組內確認可用的 GPU 和區域。
 3. 將開機來源切到 **Snapshot**，選取 `snp-n6xw749o`。確認 `Unit Qty = 1` 和費率後，使用 **Complete Checkout** 建機。
 4. 新 VM 顯示 `Running` 後，從 **My Instances → 新 VM → Access** 取得該台 VM 的 SSH 設定。鍵盤遙控和本機資料預覽需在 VNC 桌面開終端機。若沒有 VNC 入口，先依官方說明確認 VM 裡的 VNC 服務和連接埠轉發。 [Glows.ai 快照指南](https://docs.glows.ai/docs/snapshots#using-a-snapshot) · [Glows.ai VNC 與連接埠說明](https://docs.glows.ai/docs/faqs#my-saved-snapshot-had-vnc-but-vnc-is-gone-after-starting-it-again-i-cant-see-the-vnc-port-link-after-creating-an-instance-from-the-snapshot)
 
@@ -25,7 +23,7 @@ git submodule status
 test -f datasets/group5/cup-stacking-smoke/meta/info.json
 ```
 
-確認 CUDA 與舊測試資料可讀後，再跑下方的[疊杯錄製驗收](#疊杯錄製驗收)。原 VM 釋放後複測時，**RTX 4090／TW-03、RTX 4090／TW-04、L40S／TW-04** 的 `Snapshot` 清單都沒有相容映像。若 RTX 6000 Ada 的快照選項之後消失，先核對機型、區域及快照的帳號可見性，再考慮從官方映像重建。
+確認 CUDA 與舊測試資料可讀後，再跑下方的[疊杯錄製驗收](#疊杯錄製驗收)。若 `Snapshot` 清單未列出指定快照，先核對 GPU、區域及帳號的快照可見性，再考慮從官方映像重建。
 
 ## 原 VM 環境紀錄
 
