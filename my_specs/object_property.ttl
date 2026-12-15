@@ -1,0 +1,43 @@
+# Object Properties spec for cup stacking (Group 5).
+# Phrases are from the eval file (do not change). At least 10 episodes per reference.
+
+@prefix cp:   <http://taica.course/cp/ontology#> .
+@prefix spec: <http://taica.course/cp/spec/mine#> .
+
+spec:object_property_axis a cp:ObjectPropertyAxis .
+
+# --- BEGIN OBJECT ---
+spec:object_property_axis cp:hasRequirement spec:blue_cup_reference_requirement .
+
+spec:blue_cup_reference_requirement a cp:ColorReferenceRequirement ;
+    cp:hasTaskObject spec:blue_cup_reference_object ;
+    cp:hasReference spec:blue_cup_by_name , spec:blue_cup_by_color ;
+    cp:minEpisodesPerReference 10 .
+
+spec:blue_cup_reference_object a cp:TaskObject ;
+    cp:name "blue_cup" .
+
+spec:blue_cup_by_name a cp:NameReference ;
+    cp:phrase "blue cup" .
+
+spec:blue_cup_by_color a cp:ColorReference ;
+    cp:phrase "blue object" .
+# --- END OBJECT ---
+
+# --- BEGIN OBJECT ---
+spec:object_property_axis cp:hasRequirement spec:pink_cup_reference_requirement .
+
+spec:pink_cup_reference_requirement a cp:ColorReferenceRequirement ;
+    cp:hasTaskObject spec:pink_cup_reference_object ;
+    cp:hasReference spec:pink_cup_by_name , spec:pink_cup_by_color ;
+    cp:minEpisodesPerReference 10 .
+
+spec:pink_cup_reference_object a cp:TaskObject ;
+    cp:name "pink_cup" .
+
+spec:pink_cup_by_name a cp:NameReference ;
+    cp:phrase "pink cup" .
+
+spec:pink_cup_by_color a cp:ColorReference ;
+    cp:phrase "pink object" .
+# --- END OBJECT ---
