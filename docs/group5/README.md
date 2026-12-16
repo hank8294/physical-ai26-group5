@@ -209,6 +209,22 @@ python scripts/rollout.py \
 
 交給 C：終端機顯示的 `outputs/rollout/<timestamp>.jsonl` 檔名、對應的資料集版本及 checkpoint。交給 A：loss 曲線、每版成功回合數／總回合數、採用的 seed 和訓練設定，以及最佳 checkpoint 的 Hugging Face 連結。最佳模型可用一般環境的 `hf upload` 上傳實際選中的 `pretrained_model` 目錄。詳見 [LeRobot Training](https://github.com/hank8294/physical-ai26-group5/blob/main/docs/lerobot_training.md) 和 [Rollout](https://github.com/hank8294/physical-ai26-group5/blob/main/docs/rollout.md)。
 
+### 12/16 短測結果（流程驗收）
+
+在共用 VM（Glows.ai `ins-5y4vw7vy`，RTX 4090／TW-03）跑完 D 的完整流程：訓練、存 checkpoint、載入模型、rollout、寫出 jsonl。這次只用來驗證流程，不是 baseline。
+
+| 項目 | 結果 |
+| --- | --- |
+| 資料集 | `luikdb/cup-test`，2 筆示範、1,190 幀 |
+| 訓練 | ACT，`chunk_size=100`、`n_action_steps=100`、batch 8、`lr=1e-5`、`seed=42`，2,000 steps（約 13 epochs），約 4 分 20 秒 |
+| Loss | step 100：10.34 → step 2,000：1.02 |
+| Checkpoint | VM 上的 `outputs/train/act-cup-test-short/checkpoints/last/pretrained_model`（未上傳） |
+| Rollout | `eval/cup_stacking_eval.py`，`seed=42`，1 回合，episode 20 秒 |
+| 成功率 | **0/1**（只有 2 筆示範，屬預期結果） |
+| Rollout log | VM 上的 `outputs/rollout/20261216-082720.jsonl`，可給 C 試跑 `store.py compare` |
+
+下一步：v1 正式資料 `luikdb/cup-stacking-demos`（70 筆 scripted，已上傳 Hugging Face）經 C 驗證後，跑 ACT baseline。
+
 ## 共用 VM 注意事項
 
 - 錄製、訓練、rollout 共用同一張 GPU。開始正式 GPU 工作前和組員確認時段，並用 `nvidia-smi` 查看現有程序。
