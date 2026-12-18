@@ -97,3 +97,21 @@ v1、v2 使用同一組 spec，以便比較改善前後。
 | v2（12/17） | `luikdb/cup-stacking-v2` @ `7f0c9bab2bd6450d6734a881be32f1a80e7e08fc` | 171 | 13/16 格 | 16/16 格 | 9/9 格 | 85/171 筆 |
 
 v1 三項皆未達標，資料集中在評估範圍的一小塊，與訓練預設設定一致。資料本身有效，作為 baseline（改善前）。
+---
+
+## Rollout comparison / 測試結果比對
+
+| Item 項目 | Value 結果 |
+| --- | --- |
+| Policy 模型 | ACT, trained on v2 (`hank8294/act-cup-stacking-v2`) |
+| Rollout 測試 | `eval/cup_stacking_eval.py`, seed 42, 50 runs, log `20261218-061809.jsonl` |
+| Overall 整體成功率 | 25/50 (50%) |
+| In distribution 資料涵蓋內 | 24/40 (60%) |
+| Outside coverage 資料涵蓋外 | 1/10 (10%) |
+| Name vs color text 名稱 vs 顏色稱呼 | 11/24 vs 14/26 |
+
+All 10 runs outside the coverage had the blue cup in the top-left gap (x 8.80 to 8.95, y 6.53 to 6.58), and 9 of them failed. The success map also shows failures in the cells just below the gap, where v2 has only about 3 episodes. Lighting and color references are fully covered. Success looks lower in dark and warm light, but the sample size per cell is small. ACT does not use the task text, so name and color phrasing give similar results.
+
+Suggestion for v3: add demos with the blue cup in x 8.80 to 8.95, y 6.48 to 6.58, and some extra demos in dark and warm lighting.
+
+資料涵蓋外的 10 次測試，藍杯都落在左上角缺口，其中 9 次失敗；缺口下方只有約 3 筆資料的格子也多半失敗。燈光與顏色稱呼皆完整涵蓋；暗、偏暖燈光下成功率似乎較低，但每格測試次數少，只能視為趨勢。ACT 不使用文字指令，因此名稱與顏色稱呼的成功率相近。v3 建議補藍杯在 x 8.80–8.95、y 6.48–6.58 的示範，並補一些暗、偏暖燈光下的示範。
