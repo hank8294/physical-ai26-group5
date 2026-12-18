@@ -223,7 +223,35 @@ python scripts/rollout.py \
 | 成功率 | **0/1**（只有 2 筆示範，屬預期結果） |
 | Rollout log | VM 上的 `outputs/rollout/20261216-082720.jsonl`，可給 C 試跑 `store.py compare` |
 
-下一步：v1 正式資料 `luikdb/cup-stacking-demos`（70 筆 scripted，已上傳 Hugging Face）經 C 驗證後，跑 ACT baseline。
+v1（`luikdb/cup-stacking-demos`，70 筆）未通過 C 的涵蓋驗證，因此跳過 v1，baseline 直接用 v2 訓練（12/18 決定）。
+
+### 12/18 v2 ACT baseline
+
+| 項目 | 結果 |
+| --- | --- |
+| 資料集 | `luikdb/cup-stacking-v2`，171 筆 scripted 示範，101,745 幀，60 fps |
+| VM | Glows.ai 快照 `snp-n6xw749o` 新建的 VM，RTX 6000 Ada（48 GB） |
+| 訓練設定 | ACT，`chunk_size=100`、`n_action_steps=100`、batch 8、`lr=1e-5`、`seed=42`，100,000 steps（約 7.9 epochs），每 20k 步存 checkpoint |
+| 訓練時間 | 1 小時 55 分（約 14.6 step/s） |
+| Loss | 20k 0.068 → 40k 0.044 → 60k 0.036 → 80k 0.032 → 100k 0.029 |
+| Checkpoint | 100k（`last`）上傳到 Hugging Face `hank8294/act-cup-stacking-v2`（private） |
+| 評估 | `eval/cup_stacking_eval.py`，`seed=42`，50 回合，每回合 20 秒，`num_envs=1` |
+| **成功率** | **25/50（50%）**，0 回合 aborted |
+| Rollout log | `outputs/rollout/20261218-061809.jsonl`（D 本機另有備份），給 C 用 v2 的 store 跑 `store.py compare` |
+
+訓練指令：
+
+```bash
+lerobot-train \
+  --dataset.repo_id=luikdb/cup-stacking-v2 --dataset.root=datasets/luikdb/cup-stacking-v2 \
+  --policy.type=act --policy.device=cuda \
+  --policy.chunk_size=100 --policy.n_action_steps=100 \
+  --batch_size=8 --steps=100000 --save_freq=20000 --log_freq=200 --seed=42 \
+  --output_dir=outputs/train/act-v2-baseline --job_name=act-v2-baseline \
+  --wandb.enable=false --policy.push_to_hub=false
+```
+
+下一步：C 用這份 rollout log 比對 v2 的涵蓋（v2 的藍杯 16 格中有 3 格未達每格 3 筆），B 依結果補收下一版資料，D 用相同設定重訓並跑同樣的 50 回合評估。
 
 ## 共用 VM 注意事項
 
