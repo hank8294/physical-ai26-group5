@@ -14,9 +14,11 @@ Sources for §1. [Data collection and success criteria](https://github.com/hank8
 
 The initial dataset contained 70 episodes and did not meet the three coverage specifications. The expanded dataset contained 171 episodes and improved blue-cup position coverage from 4/16 to 13/16 grid cells, pink-cup position coverage from 3/16 to 16/16, and lighting coverage from 2/9 to 9/9. The group used v2 as the policy training baseline.
 
-The v2 ACT baseline achieved 25 successful episodes in 50 rollouts using seed 42, as reported in PR #3. The v1 dataset was not used to train a baseline, so the increase in data coverage cannot be reported as a measured v1-to-v2 change in policy success rate. Complete this section after C compares the v2 rollout with its coverage store and identifies the conditions associated with failures. If there is a further iteration, report the comparison under the same evaluation settings and distinguish it from the v1-to-v2 coverage comparison.
+The v2 ACT baseline achieved 25 successful episodes in 50 rollouts using seed 42. C's comparison with the v2 coverage store found 24/40 successes (60%) within coverage and 1/10 (10%) outside coverage. In all 10 runs outside coverage, the blue cup started in the upper-left gap at x = 8.80–8.95 m and y = 6.53–6.58 m. Nine of these runs failed. Failures also appeared in adjacent cells with about three demonstrations per cell. This comparison identifies a priority for additional data collection, though the outside-coverage sample contains only ten runs.
 
-[Coverage specifications and verification log](https://github.com/hank8294/physical-ai26-group5/blob/main/my_specs/README.md) · [V2 ACT baseline results](https://github.com/hank8294/physical-ai26-group5/pull/3)
+For the next iteration, C recommends targeting blue-cup starts at x = 8.80–8.95 m and y = 6.48–6.58 m, with some additional demonstrations under dark, warm lighting. The lighting result is exploratory because the number of evaluation runs in each lighting cell was small. A further policy should be compared against the v2 baseline under the same evaluation settings. The v1 dataset was used to compare coverage and had no trained policy, so it provides no earlier policy success rate.
+
+[Coverage specifications and V2 rollout comparison](https://github.com/hank8294/physical-ai26-group5/blob/b733fd4981422a8a41b8419780e777cbcb012242/my_specs/README.md) · [V2 ACT baseline results](https://github.com/hank8294/physical-ai26-group5/pull/3)
 
 ## 6. Work distribution | awaiting team confirmation
 
