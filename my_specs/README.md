@@ -63,6 +63,7 @@ The same specs are used for dataset v1 and v2, so the two versions can be compar
 | Version | Dataset | Episodes | Blue cup | Pink cup | Lighting | Color reference |
 | --- | --- | --- | --- | --- | --- | --- |
 | v1 (12/16) | `luikdb/cup-stacking-demos` | 70 | 4/16 cells | 3/16 cells | 2/9 cells | 1/70 episodes |
+| v2 (12/17) | `luikdb/cup-stacking-v2` | 171 | 13/16 cells | 16/16 cells | 9/9 cells | 85/171 episodes |
 
 v1 does not meet any of the three specs. The data sits in a small part of the eval area, which matches the default training config. The data itself is valid, so v1 is used as the baseline (before improvement).
 
@@ -93,5 +94,6 @@ v1、v2 使用同一組 spec，以便比較改善前後。
 | 版本 | 資料集 | 筆數 | 藍杯 | 粉杯 | 燈光 | 顏色稱呼 |
 | --- | --- | --- | --- | --- | --- | --- |
 | v1（12/16） | `luikdb/cup-stacking-demos` | 70 | 4/16 格 | 3/16 格 | 2/9 格 | 1/70 筆 |
+| v2（12/17） | `luikdb/cup-stacking-v2` | 171 | 13/16 格 | 16/16 格 | 9/9 格 | 85/171 筆 |
 
 v1 三項皆未達標，資料集中在評估範圍的一小塊，與訓練預設設定一致。資料本身有效，作為 baseline（改善前）。
