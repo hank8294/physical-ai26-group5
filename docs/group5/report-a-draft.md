@@ -38,4 +38,4 @@ Confirm authors and actual contribution percentages with the team before finaliz
 | Source code | [Group 5 GitHub repository](https://github.com/hank8294/physical-ai26-group5) | Public |
 | V1 demonstrations | [Cup stacking demonstrations, pinned revision](https://huggingface.co/datasets/luikdb/cup-stacking-demos/tree/1e4808fc25e0b6b09c58c139ab3db0b58918cf05) | Public, 70 episodes |
 | V2 demonstrations | [Cup stacking V2, pinned revision](https://huggingface.co/datasets/luikdb/cup-stacking-v2/tree/7f0c9bab2bd6450d6734a881be32f1a80e7e08fc) | Public, 171 episodes |
-| Policy checkpoint | [V2 ACT checkpoint](https://huggingface.co/hank8294/act-cup-stacking-v2) | PR #3 reports the model is private. Confirm the final checkpoint and evaluator access before submission. |
+| Policy checkpoint | [V2 ACT checkpoint, pinned revision](https://huggingface.co/hank8294/act-cup-stacking-v2/tree/38bc34309a9bb8d96664217a6bf84011ea8e8cc1) | Public. Verified unauthenticated access to `model.safetensors`. Confirm the final checkpoint before submission. |
