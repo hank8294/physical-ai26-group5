@@ -20,6 +20,8 @@ For the next iteration, C recommends targeting blue-cup starts at x = 8.80–8.9
 
 [Coverage specifications and V2 rollout comparison](https://github.com/hank8294/physical-ai26-group5/blob/b733fd4981422a8a41b8419780e777cbcb012242/my_specs/README.md) · [V2 ACT baseline results](https://github.com/hank8294/physical-ai26-group5/pull/3)
 
+On December 21, the group published V3 with 206 episodes and 122,570 frames at 60 fps. Coverage verification is pending, including whether V3 fills the upper-left gap identified in V2. V3 policy performance remains to be evaluated against the V2 baseline. [V3 dataset metadata](https://huggingface.co/datasets/luikdb/cup-stacking-v3/blob/029e5dfdd7e017668042cac3684ea3069bb118c3/meta/info.json)
+
 ## 6. Work distribution | awaiting team confirmation
 
 | Role | Report ownership | Evidence to collect for the final table |
@@ -38,4 +40,5 @@ Confirm authors and actual contribution percentages with the team before finaliz
 | Source code | [Group 5 GitHub repository](https://github.com/hank8294/physical-ai26-group5) | Public |
 | V1 demonstrations | [Cup stacking demonstrations, pinned revision](https://huggingface.co/datasets/luikdb/cup-stacking-demos/tree/1e4808fc25e0b6b09c58c139ab3db0b58918cf05) | Public, 70 episodes |
 | V2 demonstrations | [Cup stacking V2, pinned revision](https://huggingface.co/datasets/luikdb/cup-stacking-v2/tree/7f0c9bab2bd6450d6734a881be32f1a80e7e08fc) | Public, 171 episodes |
+| V3 demonstrations | [Cup stacking V3, pinned revision](https://huggingface.co/datasets/luikdb/cup-stacking-v3/tree/029e5dfdd7e017668042cac3684ea3069bb118c3) | Public, 206 episodes according to the pinned `meta/info.json` |
 | Policy checkpoint | [V2 ACT checkpoint, pinned revision](https://huggingface.co/hank8294/act-cup-stacking-v2/tree/38bc34309a9bb8d96664217a6bf84011ea8e8cc1) | Public. Verified unauthenticated access to `model.safetensors`. Confirm the final checkpoint before submission. |
