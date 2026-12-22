@@ -10,7 +10,7 @@ Our objective is to train an Action Chunking Transformer (ACT) policy by imitati
 
 Sources for §1. [Data collection and success criteria](https://github.com/hank8294/physical-ai26-group5/blob/main/docs/data_collection.md) · [Cup stacking evaluation configuration](https://github.com/hank8294/physical-ai26-group5/blob/main/eval/cup_stacking_eval.py) · [Rollout protocol](https://github.com/hank8294/physical-ai26-group5/blob/main/docs/rollout.md)
 
-## 5. Discussion | evidence available on December 18
+## 5. Discussion
 
 The initial dataset contained 70 episodes and did not meet the three coverage specifications. The expanded dataset contained 171 episodes and improved blue-cup position coverage from 4/16 to 13/16 grid cells, pink-cup position coverage from 3/16 to 16/16, and lighting coverage from 2/9 to 9/9. The group used v2 as the policy training baseline.
 
@@ -20,7 +20,9 @@ For the next iteration, C recommends targeting blue-cup starts at x = 8.80–8.9
 
 [Coverage specifications and V2 rollout comparison](https://github.com/hank8294/physical-ai26-group5/blob/b733fd4981422a8a41b8419780e777cbcb012242/my_specs/README.md) · [V2 ACT baseline results](https://github.com/hank8294/physical-ai26-group5/pull/3)
 
-On December 21, the group published V3 with 206 episodes and 122,570 frames at 60 fps. Coverage verification is pending, including whether V3 fills the upper-left gap identified in V2. V3 policy performance remains to be evaluated against the V2 baseline. [V3 dataset metadata](https://huggingface.co/datasets/luikdb/cup-stacking-v3/blob/029e5dfdd7e017668042cac3684ea3069bb118c3/meta/info.json)
+For the December 21 V3 snapshot (206 episodes), blue-cup position coverage rose from 13/16 grid cells in V2 to 15/16. Pink-cup position and lighting coverage remained at 16/16 and 9/9, respectively. The verification record lists aggregate coverage and does not identify which blue-cup cell remained uncovered. [V3 coverage verification](https://github.com/hank8294/physical-ai26-group5/blob/7ad3b221f2b6b2a9637efd5a2a3f4c0603d37c69/my_specs/README.md)
+
+The December 22 V3 snapshot contains 211 episodes and 126,145 frames at 60 fps. The coverage figures above apply to the earlier 206-episode snapshot. Coverage of the new snapshot and V3 policy performance are pending confirmation. [December 22 V3 metadata](https://huggingface.co/datasets/luikdb/cup-stacking-v3/blob/84aa1d8a5cf90b4741466b4a37d701fc205165d3/meta/info.json)
 
 ## 6. Work distribution | awaiting team confirmation
 
@@ -40,5 +42,6 @@ Confirm authors and actual contribution percentages with the team before finaliz
 | Source code | [Group 5 GitHub repository](https://github.com/hank8294/physical-ai26-group5) | Public |
 | V1 demonstrations | [Cup stacking demonstrations, pinned revision](https://huggingface.co/datasets/luikdb/cup-stacking-demos/tree/1e4808fc25e0b6b09c58c139ab3db0b58918cf05) | Public, 70 episodes |
 | V2 demonstrations | [Cup stacking V2, pinned revision](https://huggingface.co/datasets/luikdb/cup-stacking-v2/tree/7f0c9bab2bd6450d6734a881be32f1a80e7e08fc) | Public, 171 episodes |
-| V3 demonstrations | [Cup stacking V3, pinned revision](https://huggingface.co/datasets/luikdb/cup-stacking-v3/tree/029e5dfdd7e017668042cac3684ea3069bb118c3) | Public, 206 episodes according to the pinned `meta/info.json` |
+| V3 demonstrations, December 21 | [206-episode V3 snapshot](https://huggingface.co/datasets/luikdb/cup-stacking-v3/tree/029e5dfdd7e017668042cac3684ea3069bb118c3) | Public. This revision was used for the reported V3 coverage verification. |
+| V3 demonstrations, December 22 | [211-episode V3 snapshot](https://huggingface.co/datasets/luikdb/cup-stacking-v3/tree/84aa1d8a5cf90b4741466b4a37d701fc205165d3) | Public. Coverage verification and training revision pending confirmation. |
 | Policy checkpoint | [V2 ACT checkpoint, pinned revision](https://huggingface.co/hank8294/act-cup-stacking-v2/tree/38bc34309a9bb8d96664217a6bf84011ea8e8cc1) | Public. Verified unauthenticated access to `model.safetensors`. Confirm the final checkpoint before submission. |
