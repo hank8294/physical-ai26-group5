@@ -22,7 +22,7 @@ For the next iteration, C recommends targeting blue-cup starts at x = 8.80–8.9
 
 For the December 21 V3 snapshot (206 episodes), blue-cup position coverage rose from 13/16 grid cells in V2 to 15/16. Pink-cup position and lighting coverage remained at 16/16 and 9/9, respectively. The verification record lists aggregate coverage and does not identify which blue-cup cell remained uncovered. [V3 coverage verification](https://github.com/hank8294/physical-ai26-group5/blob/7ad3b221f2b6b2a9637efd5a2a3f4c0603d37c69/my_specs/README.md)
 
-The December 22 V3 snapshot contains 211 episodes and 126,145 frames at 60 fps. The coverage figures above apply to the earlier 206-episode snapshot. Coverage of the new snapshot and V3 policy performance are pending confirmation. [December 22 V3 metadata](https://huggingface.co/datasets/luikdb/cup-stacking-v3/blob/84aa1d8a5cf90b4741466b4a37d701fc205165d3/meta/info.json)
+The latest verified V3 snapshot contains 234 episodes and 141,210 frames. Blue-cup position coverage reached 16/16 grid cells, with pink-cup position and lighting coverage at 16/16 and 9/9. The group used V2 as the policy baseline and V3 as the expanded dataset for the next training round. V3 policy performance remains to be evaluated against V2. [V3 coverage verification](https://github.com/hank8294/physical-ai26-group5/blob/e41c03b90f6e76ef35c47f357114df19f9c93bf9/my_specs/README.md) · [234-episode V3 metadata](https://huggingface.co/datasets/luikdb/cup-stacking-v3/blob/463c453835e2f44edb6b7f3459e17838e06ed13b/meta/info.json)
 
 ## 6. Work distribution | awaiting team confirmation
 
@@ -43,5 +43,5 @@ Confirm authors and actual contribution percentages with the team before finaliz
 | V1 demonstrations | [Cup stacking demonstrations, pinned revision](https://huggingface.co/datasets/luikdb/cup-stacking-demos/tree/1e4808fc25e0b6b09c58c139ab3db0b58918cf05) | Public, 70 episodes |
 | V2 demonstrations | [Cup stacking V2, pinned revision](https://huggingface.co/datasets/luikdb/cup-stacking-v2/tree/7f0c9bab2bd6450d6734a881be32f1a80e7e08fc) | Public, 171 episodes |
 | V3 demonstrations, December 21 | [206-episode V3 snapshot](https://huggingface.co/datasets/luikdb/cup-stacking-v3/tree/029e5dfdd7e017668042cac3684ea3069bb118c3) | Public. This revision was used for the reported V3 coverage verification. |
-| V3 demonstrations, December 22 | [211-episode V3 snapshot](https://huggingface.co/datasets/luikdb/cup-stacking-v3/tree/84aa1d8a5cf90b4741466b4a37d701fc205165d3) | Public. Coverage verification and training revision pending confirmation. |
+| V3 demonstrations, December 22 | [234-episode V3 snapshot](https://huggingface.co/datasets/luikdb/cup-stacking-v3/tree/463c453835e2f44edb6b7f3459e17838e06ed13b) | Public. Latest verified coverage revision. Confirm the exact revision used to train the V3 policy. |
 | Policy checkpoint | [V2 ACT checkpoint, pinned revision](https://huggingface.co/hank8294/act-cup-stacking-v2/tree/38bc34309a9bb8d96664217a6bf84011ea8e8cc1) | Public. Verified unauthenticated access to `model.safetensors`. Confirm the final checkpoint before submission. |
