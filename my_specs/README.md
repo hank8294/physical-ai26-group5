@@ -119,3 +119,16 @@ All 10 runs outside the coverage had the blue cup in the top-left gap (x 8.80 to
 Suggestion for v3: add demos with the blue cup in x 8.80 to 8.95, y 6.48 to 6.58, and some extra demos in dark and warm lighting.
 
 資料涵蓋外的 10 次測試，藍杯都落在左上角缺口，其中 9 次失敗；缺口下方只有約 3 筆資料的格子也多半失敗。燈光與顏色稱呼皆完整涵蓋；暗、偏暖燈光下成功率似乎較低，但每格測試次數少，只能視為趨勢。ACT 不使用文字指令，因此名稱與顏色稱呼的成功率相近。v3 建議補藍杯在 x 8.80–8.95、y 6.48–6.58 的示範，並補一些暗、偏暖燈光下的示範。
+
+## Before/after comparison (v2 vs v3) / 改善前後比較
+
+Rollout logs: `docs/group5/v3_experiments/rollout_logs/`, 100 runs per policy (seeds 42 and 43), same eval code.
+
+| Policy | Store | In coverage | Outside coverage | Overall |
+| --- | --- | --- | --- | --- |
+| ACT v2 (100k) | `cup-stacking-v2` | 45/76 (59%) | 2/24 (8%) | 47/100 |
+| ACT v3 (140k) | `cup-stacking-v3b` | 68/100 (68%) | 0/0 | 68/100 |
+
+All 24 outside runs for v2 had the blue cup in the three top-row cells that v2 was missing (x 8.80 to 8.95, y 6.53 to 6.58). v3 filled these cells, so every v3 run is in coverage. The remaining v3 failures are all inside coverage. Our specs check each cup on its own grid, so they cannot see joint gaps such as the two cups starting far apart.
+
+v2 的涵蓋外 24 回合，藍杯全部在 v2 缺少的頂排 3 格（x 8.80 至 8.95、y 6.53 至 6.58）。v3 補滿了這些格子，所以 v3 每一回合都在涵蓋內。v3 剩下的失敗全部在涵蓋內。我們的規格是分開檢查每個杯子，因此看不到組合上的缺口，例如兩杯起始距離很遠的情況。
