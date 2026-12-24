@@ -1,0 +1,30 @@
+model,episode,scored_run,replay,type,start_cup_distance_m,closest_cup_distance_m
+diffusion-v3,0,succeeded,succeeded,,0.158,0.002
+diffusion-v3,2,succeeded,succeeded,,0.319,0.020
+diffusion-v3,3,failed,failed,placed off target,0.355,0.057
+diffusion-v3,5,failed,succeeded,,0.264,0.007
+diffusion-v3,14,failed,succeeded,,0.289,0.007
+diffusion-v3,18,failed,succeeded,,0.258,0.004
+diffusion-v3,29,succeeded,failed,placed off target,0.360,0.033
+diffusion-v3,30,failed,failed,placed off target,0.158,0.036
+diffusion-v3,36,failed,succeeded,,0.269,0.000
+diffusion-v3,44,failed,succeeded,,0.330,0.029
+act-v3-140k,0,succeeded,failed,grasp failed (cup never lifted),0.158,0.146
+act-v3-140k,1,succeeded,failed,grasp failed (cup never lifted),0.291,0.288
+act-v3-140k,2,failed,failed,placed off target,0.319,0.034
+act-v3-140k,3,failed,failed,placed off target,0.355,0.067
+act-v3-140k,5,failed,failed,grasp failed (cup never lifted),0.264,0.239
+act-v3-140k,6,failed,succeeded,,0.256,0.013
+act-v3-140k,11,failed,failed,grasp failed (cup never lifted),0.237,0.206
+act-v3-140k,14,failed,failed,placed off target,0.289,0.024
+act-v3-140k,27,failed,failed,grasp failed (cup never lifted),0.313,0.266
+act-v3-140k,29,failed,failed,grasp failed (cup never lifted),0.360,0.359
+act-v3-140k,34,failed,succeeded,,0.280,0.013
+act-v3-140k,35,failed,failed,grasp failed (cup never lifted),0.161,0.157
+act-v3-140k,36,failed,failed,grasp failed (cup never lifted),0.269,0.263
+act-v3-140k,38,failed,failed,grasp failed (cup never lifted),0.257,0.257
+act-v3-140k,41,failed,succeeded,,0.230,0.005
+act-v3-140k,42,succeeded,succeeded,,0.316,0.007
+act-v3-140k,44,failed,failed,placed off target,0.330,0.052
+act-v3-140k,45,failed,succeeded,,0.161,0.002
+act-v3-140k,47,failed,succeeded,,0.165,0.000
